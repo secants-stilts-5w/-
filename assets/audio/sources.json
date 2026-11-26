@@ -1,0 +1,37 @@
+{
+  "ambience": {
+    "file": "restaurant-ambience.m4a",
+    "title": "Restaurant",
+    "author": "Joseph SARDIN",
+    "license": "CC0",
+    "source": "https://bigsoundbank.com/restaurant-s0624.html",
+    "processing": "22-42 second excerpt, 0.8 second seam crossfade, gain 0.65"
+  },
+  "music": {
+    "file": "gymnopedie-no-1.mp3",
+    "title": "Gymnopedie No. 1",
+    "composer": "Erik Satie",
+    "performer": "Kevin MacLeod",
+    "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100787",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "modifications": "Original full recording, unchanged. Playback volume adjustable."
+  },
+  "ui_effects": {
+    "files": [
+      "ui-click.wav",
+      "ui-merge.wav",
+      "dish-ready.wav"
+    ],
+    "author": "Original procedural sounds for this restaurant game",
+    "generator": "scripts/create-ui-audio-previews.py",
+    "selection": "Soft button, rounded merge pop, festive dish-ready chime; approved in chat",
+    "processing": "Peak normalized to 0.80 without clipping; scripts/install-ui-audio.py"
+  },
+  "door_chime": {
+    "file": "door-chime.wav",
+    "author": "Original procedural sound for this restaurant game",
+    "generator": "scripts/create-door-chime.py",
+    "description": "Hanging mechanical door bells, irregular decaying strikes, peak 0.72"
+  }
+}
