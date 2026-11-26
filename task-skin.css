@@ -1,0 +1,59 @@
+/* Restaurant stationery: the existing task column keeps its layout. */
+.game-shell .task-panel:not(.kitchen-info){
+ isolation:isolate;box-sizing:border-box;
+ padding:.85cqw .8cqw;
+ border:0;border-right:.28cqw solid #788451;border-radius:0;
+ background:linear-gradient(90deg,#e4c995 0%,#fff4d5 8%,#fff7df 48%,#f0ddb5 100%);
+ box-shadow:inset .22cqw 0 #c2a366,inset -.16cqw 0 #dfc78e,.28cqw 0 .7cqw #392b2430;
+ backdrop-filter:none;
+}
+.game-shell .task-panel:not(.kitchen-info)::before{
+ content:'';position:absolute;inset:.35cqw;z-index:-1;pointer-events:none;
+ border:1px solid #c5a76c;border-radius:.65cqw;
+ background:radial-gradient(ellipse at top,#fffdf04d,transparent 65%);
+}
+.game-shell .task-panel:not(.kitchen-info) .task-title{
+ color:#fff4d4;background:linear-gradient(#87955e,#657742);
+ border:1px solid #5d703d;border-radius:.6cqw;
+ box-shadow:inset 0 1px #c7d19a,0 .18cqw .25cqw #67512b26;
+ padding:.45cqw .25cqw;margin:0 0 .6cqw;align-items:center;
+}
+.game-shell .task-panel:not(.kitchen-info) .task{
+ border:1px solid #d9bd85;border-radius:.6cqw;
+ padding:.48cqw .42cqw;margin-bottom:.45cqw;
+ background:linear-gradient(135deg,#fffdf0,#f6e9c8);
+ box-shadow:inset 0 1px #fffdf5,0 .12cqw .22cqw #7d603019;
+ color:#425b36;align-items:flex-start;
+}
+.game-shell .task-panel:not(.kitchen-info) .task>div{min-width:0}
+.game-shell .task-panel:not(.kitchen-info) .task b{line-height:1.2;overflow-wrap:break-word}
+.game-shell .task-panel:not(.kitchen-info) .task small{color:#7c704f}
+.game-shell .task-panel:not(.kitchen-info) .task-check{flex-shrink:0;color:#b18e48;line-height:1.1}
+.game-shell .task-panel:not(.kitchen-info) .task.done{opacity:.7;background:#e9edda}
+.game-shell .task-panel:not(.kitchen-info) .task.done .task-check{color:#5c7b43}
+.game-shell .task-panel:not(.kitchen-info) .task-progress{
+ border:1px solid #cbbb83;background:#e8e6c9;color:#52683e;
+ border-radius:1cqw;padding:.12cqw .45cqw;font-weight:600;
+}
+.game-shell .task-panel:not(.kitchen-info) .task-kitchen{
+ border:1px solid #b9a16a;border-radius:.45cqw;
+ background:linear-gradient(#f7e6ba,#e7cd92);color:#52683e;
+ box-shadow:inset 0 1px #fff7de;
+}
+.game-shell .task-panel:not(.kitchen-info) .task-foot{
+ border-top:1px solid #cdb17d;color:#87724c;text-align:center;
+}
+
+/* Restaurant notebook: each entire note is a readable, keyboard-accessible button. */
+.game-shell .task-panel.quest-panel{padding:1cqw .7cqw .65cqw 1cqw;border:0;border-right:.26cqw solid #72834b;background:repeating-linear-gradient(0deg,transparent 0 1.7cqw,#d7cda53b 1.72cqw 1.76cqw),linear-gradient(90deg,#d2b57f,#fff6d9 13%,#f6e7bf);box-shadow:inset .25cqw 0 #bfa06b,.3cqw 0 .8cqw #2a201c33}
+.game-shell .task-panel.quest-panel::before{inset:.45cqw auto .5cqw .25cqw;width:.3cqw;border:0;border-radius:0;background:repeating-linear-gradient(0deg,#7f8068 0 .55cqw,transparent .55cqw 1.65cqw);z-index:0}
+.quest-notebook-title{position:relative;padding:.15cqw 2.2cqw .7cqw .2cqw;border-bottom:1px solid #c9ad75;margin-bottom:.6cqw;color:#4e6238}.quest-notebook-title small{display:block;font:.65cqw/1.3 Arial;letter-spacing:.12cqw;color:#8b7956}.quest-notebook-title>b{display:block;font:bold 1.65cqw/1.25 Georgia}.quest-notebook-title>span{position:absolute;right:0;top:.8cqw;border:1px solid #b5b887;border-radius:1cqw;background:#e3e6c5;padding:.2cqw .4cqw;font:bold .8cqw Arial}
+.quest-note-list{display:flex;flex-direction:column;gap:.6cqw}.quest-note{position:relative;display:flex;align-items:center;gap:.45cqw;width:100%;padding:.7cqw .9cqw .7cqw .45cqw;border:1px solid #d0b47f;border-radius:.18cqw .55cqw .55cqw .18cqw;background:linear-gradient(135deg,#fffdf0,#f6e7bd);box-shadow:.1cqw .18cqw .2cqw #82633e22;text-align:left;color:#425b36;cursor:pointer;white-space:normal}
+.quest-note::before{content:'';position:absolute;left:.5cqw;top:-.22cqw;width:2cqw;height:.35cqw;background:#98a565b8;transform:rotate(-4deg);pointer-events:none}.quest-note.quest-current{border-color:#9ca55e;background:linear-gradient(135deg,#fff9dc,#f2e3a8);box-shadow:inset .22cqw 0 #859a50,.12cqw .2cqw .25cqw #82633e33}.quest-note.quest-next{opacity:.85}.quest-note.done{background:#e6ebcf;border-color:#b5c08e}
+.quest-note-art{flex:0 0 3cqw;width:3cqw;height:3.5cqw;display:grid;place-items:center;border-radius:.45cqw;background:#eee2bf80}.quest-note-art>img{max-width:90%;max-height:90%;object-fit:contain}.quest-note-art .food-sprite{width:3cqw;height:3cqw}.quest-note-copy{display:block;min-width:0;flex:1}.quest-note-state{display:block;font:.65cqw/1.3 Arial;color:#9a8459;margin-bottom:.16cqw}.quest-note-copy>b{display:block;font:bold .98cqw/1.22 Georgia;overflow-wrap:break-word}.quest-note-count{display:block;font:bold .78cqw/1.4 Arial;margin-top:.3cqw;color:#647846}.quest-note-meter{display:block;height:.28cqw;margin-top:.28cqw;background:#e1d5af;border-radius:.5cqw;overflow:hidden}.quest-note-meter i{display:block;height:100%;background:#8da258;border-radius:inherit}.quest-note-open{position:absolute;right:.25cqw;top:.4cqw;font:.9cqw Arial;color:#9c8d67}.quest-note:focus-visible{outline:.18cqw solid #aa873d;outline-offset:.18cqw}.quest-note:hover{filter:brightness(1.025);border-color:#8e9a52}.quest-panel .task-foot{font-size:.72cqw!important;line-height:1.4;margin-top:.6cqw;padding-top:.5cqw}.quest-finished{text-align:center;color:#697c43;padding:1cqw 0}.quest-finished b{display:block;font:bold 1.2cqw Georgia}.quest-finished p{font:.9cqw/1.4 Arial}
+#layer .modal.quest-detail:not(.shared-modal):not(.settings-modal){width:800px!important;min-width:800px!important;max-width:none!important;padding:30px!important;border:4px solid #8b9969;border-radius:23px;background:linear-gradient(135deg,#fff9e9,#efdfb9);box-shadow:0 18px 60px #0005;overflow:visible!important}
+.quest-detail-heading{position:static;display:flex;justify-content:space-between;align-items:center;gap:24px;height:auto;padding:0;background:none;border:0;margin:0 0 24px}.quest-detail-heading small{display:block;font:13px/1.4 Arial;letter-spacing:1.4px;color:#94805a;margin-bottom:7px}.quest-detail-heading h2{font:bold 31px/1.2 Georgia;margin:0;color:#415b34}.quest-detail-body{display:grid;grid-template-columns:190px minmax(0,1fr);gap:24px;align-items:center}.quest-detail-art{height:200px;display:grid;place-items:center;border:1px solid #d6bd86;border-radius:18px;background:radial-gradient(#fffdf1,#ead6a9)}.quest-detail-art>.food-sprite{width:170px;height:170px}.quest-detail-art>img{max-width:150px;max-height:165px;object-fit:contain}.quest-detail-copy p{font:22px/1.5 Arial;color:#5b654b;margin:0 0 20px}.quest-detail-progress{display:grid;grid-template-columns:1fr auto;gap:10px;font:18px Arial;color:#78804f}.quest-detail-progress>b{font:bold 26px Georgia;color:#536f3c}.quest-detail-progress>div{grid-column:1/-1;background:#e1d6b5;height:12px;border-radius:10px;overflow:hidden}.quest-detail-progress i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#b5c17b,#7e9950)}.quest-detail-reward{font:18px/1.45 Arial;margin:22px 0 0;padding:16px;border-radius:12px;background:#e7ebcf;color:#677c43}
+.quest-detail-footer{position:static!important;display:flex!important;justify-content:space-between;align-items:center;gap:22px;margin:22px 0 0;padding:0!important;background:none!important}.quest-detail-footer>span{font:17px/1.4 Arial;color:#8a7b59;flex:1;min-width:0}.quest-detail-footer>button{flex-shrink:0;padding:14px 24px;border:1px solid #74894e;border-radius:13px;background:linear-gradient(#91a961,#6c8346);color:#fff9e5;font:bold 21px Georgia}.quest-detail-footer>button:disabled{background:#e5ddc7;color:#94876b;border-color:#bfb292;opacity:1}.quest-detail button:focus-visible{outline:3px solid #ae8b43;outline-offset:3px}
+
+/* Larger quest text without increasing the notebook footprint. */
+.quest-note-copy>b{font-size:1.18cqw;line-height:1.24}.quest-note-state{font-size:.8cqw}.quest-note-count{font-size:.96cqw;line-height:1.4}.quest-note-open{font-size:1.05cqw}.quest-panel .quest-chapter{font-size:1.15cqw;line-height:1.35}.quest-panel .task-foot{font-size:.85cqw!important}.quest-note{padding-top:.72cqw;padding-bottom:.72cqw}.quest-note-art{flex-basis:2.6cqw;width:2.6cqw}.quest-note-art .food-sprite{width:2.6cqw;height:2.6cqw}

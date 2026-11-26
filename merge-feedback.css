@@ -1,0 +1,15 @@
+/* Status messages do not add a row or resize the cooking window. */
+#layer .cooking-art>.notice{display:none!important}
+.merge-feedback{position:absolute;inset:0;pointer-events:none;z-index:4;isolation:isolate;animation:merge-effect-fade .46s ease-out both}
+.merge-glow{position:absolute;inset:3%;border-radius:16%;background:radial-gradient(ellipse,#fff8b8b8 0%,#ffe48777 45%,#ffe48700 75%);box-shadow:0 0 14px #ffe48788;animation:merge-glow-once .36s ease-out both}
+.merge-star{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;background:#ffe593;filter:drop-shadow(0 0 2px #fff4be);clip-path:polygon(50% 0,63% 36%,100% 50%,63% 64%,50% 100%,37% 64%,0 50%,37% 36%);animation:merge-spark .38s ease-out both;animation-delay:var(--spark-delay)}
+.merge-item-pulse{animation:merge-pulse-once .3s ease-out both;transform-origin:center center}
+#cooking-toast{position:fixed;z-index:3500;top:14px;left:50%;transform:translateX(-50%);max-width:min(560px,calc(100vw - 28px));padding:12px 18px;border-radius:13px;background:#fff7e5f5;color:#5b6240;border:1px solid #d2bb83;box-shadow:0 5px 18px #0002;font:14px/1.4 system-ui;text-align:center;pointer-events:none}
+@keyframes merge-pulse-once{0%,100%{scale:1}45%{scale:1.09}}
+@keyframes merge-glow-once{0%{opacity:0;scale:.85}25%{opacity:.8}100%{opacity:0;scale:1.15}}
+@keyframes merge-spark{0%{opacity:0;transform:translate(0,0) scale(.3)}25%{opacity:1}100%{opacity:0;transform:translate(var(--spark-x),var(--spark-y)) scale(.6)}}
+@keyframes merge-effect-fade{0%,85%{opacity:1}100%{opacity:0}}
+.merge-feedback.reduced{animation:none}.merge-feedback.reduced .merge-glow{animation:none;opacity:.3;box-shadow:none}
+@media(prefers-reduced-motion:reduce){.merge-item-pulse,.merge-star{animation:none!important}}
+
+#layer .cooking-art .cell{position:relative;overflow:visible;isolation:isolate}

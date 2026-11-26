@@ -1,0 +1,61 @@
+html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}body{position:fixed;inset:0}.game-shell{width:min(var(--viewport-width,100vw),calc(var(--viewport-height,100dvh) * 16 / 9));max-height:var(--viewport-height,100dvh)}
+/* Modal coordinates stay stable; scale the complete panel as a unit. */
+#layer .overlay{position:fixed;inset:0;width:var(--viewport-width,100vw);height:var(--viewport-height,100dvh);display:grid;place-items:center;padding:0;overflow:hidden}
+#layer .modal{flex-shrink:0;max-height:none!important;overflow:visible!important;transform-origin:center center;box-sizing:border-box}
+#layer .shared-modal{display:grid!important;width:800px!important;max-width:none!important;min-width:800px;grid-template-columns:max-content minmax(140px,1fr);gap:6px 16px;padding:18px!important;--game-cell:86px!important}
+#layer .shared-modal>.board{grid-column:1;grid-row:4/span 4;grid-template-columns:repeat(5,86px);width:max-content;max-width:none;margin:5px 0;gap:6px;padding:10px}
+#layer .shared-modal>.board>.cell{width:86px;height:86px}
+#layer .shared-modal>.top,#layer .shared-modal>.shared-orders,#layer .shared-modal>.shared-instructions{grid-column:1/-1}
+#layer .shared-modal>.shelf-wrap{grid-column:2;grid-row:4;display:flex;flex-direction:column;gap:10px;margin:16px 0 0}
+#layer .shared-modal>.notice{grid-column:2;grid-row:5}
+#layer .shared-modal>.actions{grid-column:2;grid-row:6;display:flex;flex-direction:column;align-items:stretch}
+#layer .shared-modal>.shared-odds,#layer .shared-modal>#shared-confirm{grid-column:1/-1}
+#layer .shared-modal .shared-orders{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#layer .shared-modal .shared-order{display:flex;text-align:left;padding:9px}
+#layer .shared-modal .order-picture{width:55px;height:55px}
+#layer .shared-modal .shared-order b{font-size:12px}#layer .shared-modal .shared-order small{font-size:10px}
+#layer .settings-modal{width:610px!important;max-width:none!important;min-width:610px}
+#layer .modal:not(.shared-modal):not(.settings-modal){width:750px!important;max-width:none!important;min-width:750px}
+/* Fit the task list to the room, instead of hiding its last entries. */
+.game-shell .task-panel{overflow:hidden;padding:.75cqw}.game-shell .task{padding:.42cqw 0;gap:.35cqw}.game-shell .task small{font-size:.82cqw;line-height:1.3}.game-shell .task-title{font-size:1.7cqw;gap:.2cqw;margin-bottom:.4cqw}.game-shell .task-title .game-ui-icon{width:2.8cqw;height:2.8cqw}.game-shell .task-progress{margin-top:.2cqw;padding:.1cqw .4cqw}.game-shell .task-kitchen{margin-top:.25cqw;padding:.3cqw .5cqw}.game-shell .task-foot{font-size:.8cqw;line-height:1.3;padding-top:.4cqw}.game-shell .kitchen-info p{font-size:.9cqw}
+.story-overlay{height:var(--viewport-height,100dvh);padding:min(24px,3vh) 3vw}.story-scene{max-height:100%;width:min(1050px,94vw)}.story-box{padding:22px;min-height:0}.story-line{font-size:clamp(14px,2.2vh,20px);min-height:0;margin-bottom:14px;line-height:1.45}.story-portrait{width:min(30vw,38vh);height:min(30vw,38vh)}
+@media(max-height:550px){.story-scene{display:grid;grid-template-columns:min(30vw,50vh) 1fr;align-items:end}.story-portrait{width:min(30vw,50vh);height:min(30vw,50vh);margin:0}.story-box{margin-bottom:0;padding:20px 16px 12px}.story-line{font-size:14px}.story-role{margin-bottom:4px}.story-controls button{padding:7px 10px;font-size:12px}.story-skip-top{top:6px;right:8px;padding:6px 10px;font-size:12px}}
+
+/* Modal layer must sit above the entire game shell, including both HUD bars. */
+.game-shell{z-index:0;isolation:isolate}
+#layer{position:fixed;inset:0;z-index:1000;pointer-events:none;isolation:isolate}
+#layer .overlay{z-index:1;pointer-events:auto;display:block!important;overflow:visible!important}
+#layer .modal{position:absolute!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;margin:0!important;transform-origin:center center;transform:translate(-50%,-50%) scale(var(--window-fit,1));max-height:none!important;overflow:visible!important}
+.story-overlay{z-index:2000}.shared-flying{z-index:3000}.screen-status{z-index:4000}
+/* A menu is a compact spread, rather than a long vertical page. */
+#layer .modal.restaurant-menu:not(.shared-modal):not(.settings-modal){width:1000px!important;min-width:1000px!important;padding:18px}
+#layer .restaurant-menu .cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0}
+#layer .restaurant-menu .cards .card{padding:12px;min-width:0}
+#layer .restaurant-menu .cards .card h3{font-size:18px;line-height:1.2;margin:8px 0;min-height:44px;overflow-wrap:anywhere}
+#layer .restaurant-menu .cards .card>.food{width:100px;height:100px;margin-bottom:5px}
+#layer .restaurant-menu .cards .card p{font-size:13px;margin:9px 0}
+#layer .restaurant-menu .cards .card small{font-size:11px;line-height:1.4}
+#layer .restaurant-menu .cards .card input[type=number]{width:66px;padding:5px}
+#layer .restaurant-menu .cards .card input[type=file]{font-size:10px;margin:6px 0}
+#layer .restaurant-menu .cards .card button{font-size:12px;padding:7px 10px}
+#layer .restaurant-menu .dialog{padding:10px 14px;margin:10px 0;font-size:13px;line-height:1.35}
+#layer .restaurant-menu>.card{padding:8px 12px;margin-top:7px;font-size:12px}
+#layer .restaurant-menu>.card p{margin:4px 0;font-size:12px;line-height:1.4}
+#layer .restaurant-menu>.stars{font-size:22px}
+#layer .restaurant-menu>p{font-size:12px;margin:6px 0}
+#layer .modal h2,#layer .modal p,#layer .modal b,#layer .modal small{overflow-wrap:break-word}
+
+/* The three shelf cells span the same width as the actions below them. */
+#layer .shared-modal>.shelf-wrap{width:100%;align-items:stretch}
+#layer .shared-modal .shared-shelf{width:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#layer .shared-modal .shared-shelf .cell{width:100%;height:auto;aspect-ratio:1;min-width:0;border-radius:10px}
+#layer .shared-modal .shared-shelf .cell .food-sprite{position:absolute;inset:0;width:100%;height:100%}
+.merge-confirm-overlay{position:fixed;inset:0;z-index:5000;display:grid;place-items:center;padding:16px;background:#18251ebd;backdrop-filter:blur(5px);pointer-events:auto}
+.merge-confirm-panel{width:min(440px,100%);padding:26px;background:linear-gradient(#fffaf0,#f2e3c6);color:#354b3c;border:2px solid #cbae79;border-radius:20px;box-shadow:0 20px 70px #0006;box-sizing:border-box}
+.merge-confirm-panel h2{font:25px Georgia;margin:0 0 14px;line-height:1.2;overflow-wrap:break-word}
+.merge-confirm-panel p{font-size:15px;line-height:1.5;margin:0 0 22px;overflow-wrap:break-word}
+.merge-confirm-buttons{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.merge-confirm-buttons button{min-height:48px;padding:12px 10px;font-size:15px;font-weight:600;border-radius:12px;color:#fff;border:0;cursor:pointer}
+.merge-confirm-buttons .confirm-no{background:#4c7652}.merge-confirm-buttons .confirm-yes{background:#ad4c3e}
+.merge-confirm-buttons button:focus-visible{outline:3px solid #d4ad51;outline-offset:3px}
+@media(max-height:450px){.merge-confirm-panel{padding:16px;width:min(500px,100%)}.merge-confirm-panel h2{font-size:21px;margin-bottom:8px}.merge-confirm-panel p{font-size:13px;margin-bottom:12px}.merge-confirm-buttons button{min-height:40px}}

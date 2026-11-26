@@ -1,0 +1,46 @@
+/* Isolated character images retain their original proportions. */
+/* The normalized canvas has a 24px transparent footer on a 1280px width. */
+.story-portrait .dialogue-character{display:block;flex:none;width:100%;height:auto;margin-bottom:-1.875%;object-fit:contain;object-position:center bottom;transform-origin:50% 97.65625%}
+/* Use the same width-based scale as waiters; anchor the visitor's feet. */
+.game-shell .final-room{--hall-character-size:20.5%}
+.game-shell .door-guest{left:18%;top:52%;width:calc(var(--hall-character-size) * .96);height:auto;aspect-ratio:1;transform:translate(-50%,-100%);object-fit:contain;object-position:center bottom;background:none;pointer-events:none}
+.game-shell .route-waiter{width:var(--hall-character-size,20.5%)}
+
+/* Portrait rises behind the name plate and dialogue card. */
+.story-overlay .story-scene{display:grid;grid-template-columns:1fr;grid-template-rows:min(38vh,340px) auto;gap:0;width:min(1050px,94vw);padding-top:0;isolation:isolate}
+.story-overlay .story-portrait{position:relative;grid-area:1/1;align-self:end;left:10px;top:0;bottom:auto;display:flex;align-items:flex-end;clip-path:inset(-100vh -100vw 0 -100vw);width:min(56vw,600px);height:min(68vh,620px);max-height:none;margin:0;z-index:0;pointer-events:none;filter:drop-shadow(0 8px 10px #0003)}
+.story-overlay .story-box{position:relative;grid-area:2/1;z-index:1;width:100%;box-sizing:border-box;margin:0}
+.story-overlay .story-name{z-index:2}
+.story-overlay .dialogue-character{object-position:center bottom}
+@media(max-width:650px){
+ .story-overlay .story-scene{grid-template-rows:29vh auto;padding-top:0}
+ .story-overlay .story-portrait{left:-20px;top:0;bottom:auto;width:min(96vw,470px);height:65vh}
+}
+@media(max-height:550px) and (min-width:651px){
+ .story-overlay .story-scene{grid-template-rows:24vh auto;padding-top:0}
+ .story-overlay .story-portrait{left:10px;top:0;bottom:auto;width:min(56vw,600px);height:70vh}
+}
+
+/* Floating order cues above seated guests. Names remain in accessible labels. */
+.game-shell .guest-status-bubble{position:absolute;left:50%;top:0;transform:translate(-50%,-65%);width:3.2cqw;height:2.85cqw;display:grid;place-items:center;box-sizing:border-box;background:linear-gradient(#fffdf0,#f4e4bc);border:.13cqw solid #c0a368;border-radius:1cqw;box-shadow:0 .2cqw .35cqw #483b2938,inset 0 1px #fff;pointer-events:none;z-index:3}
+.guest-status-bubble::after{content:'';position:absolute;bottom:-.43cqw;left:calc(50% - .32cqw);width:.65cqw;height:.65cqw;transform:rotate(45deg);background:#f4e4bc;border-right:.13cqw solid #c0a368;border-bottom:.13cqw solid #c0a368;border-radius:0 0 .15cqw 0}
+.game-shell .guest-status-bubble svg{width:2.35cqw;height:2.35cqw;position:relative;z-index:1}
+.game-shell .guest-status-bubble.needs-order{color:#ad7327;background:linear-gradient(#fff8d8,#f6dda0)}
+.guest-status-bubble.needs-order::after{background:#f6dda0}
+.game-shell .guest-status-bubble.awaiting-meal{color:#657b48}
+
+/* Dedicated shallow-angle table art retains its painted food volume. */
+.game-shell .game-table>.served-plate{
+ position:absolute;inset:auto;left:52%;bottom:45%;width:29%;height:auto;
+ margin:0;aspect-ratio:auto;display:block;
+ transform:translateX(-50%);transform-origin:center bottom;
+ filter:drop-shadow(0 1px 1px #49301f60);
+ object-fit:contain;pointer-events:none;z-index:1;
+}
+
+/* Match Michael's head size, hiding the extra lower torso below the dialogue edge. */
+.story-overlay .dialogue-character.character-michael{transform:translateY(8%) scale(1.15);transform-origin:50% 97.65625%}
+
+/* Matching stationary tray poses also appear before the first animation tick. */
+.game-shell .route-character{background-image:url('assets/characters/waiters-idle-cloche.png');background-size:200% 100%;background-position:0% 0%}
+.game-shell #route-worker-1 .route-character{background-position:100% 0%}

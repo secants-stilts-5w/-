@@ -1,0 +1,66 @@
+#layer .modal.shared-modal.cooking-art{width:900px!important;min-width:900px!important;padding:20px!important;grid-template-columns:526px minmax(0,1fr);gap:12px 16px;border:4px solid #8d9b62;border-radius:28px;background:linear-gradient(130deg,#fff7df,#f2ddb5);box-shadow:inset 0 0 0 3px #e1c98d,0 18px 70px #0006}
+#layer .cooking-art>.top{display:block;position:absolute;top:6px;right:6px;z-index:3}#layer .cooking-art>.top>div{display:none}#layer .cooking-art #shared-close{font:bold 25px Georgia;background:#fff2d1;color:#566e3e;border:2px solid #baaa76;box-shadow:0 2px 4px #0003;padding:4px 12px;border-radius:12px}
+#layer .cooking-art>.shared-orders{grid-column:1/-1;grid-row:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:8px 0 0;min-height:0}
+.order-ticket{position:relative;height:164px;background:url('assets/art/order-ticket.png') center/100% 100% no-repeat;filter:drop-shadow(0 4px 3px #73503326);color:#4c6035;min-width:0}
+.ticket-name{position:absolute;top:20px;left:12px;right:12px;text-align:center;font:bold 21px Georgia;line-height:1.15;white-space:normal;overflow-wrap:break-word}
+.ticket-portrait{position:absolute;left:15px;top:48px;width:72px;height:72px;border-radius:50%;overflow:hidden;background:#c3c99d}.ticket-portrait>span{position:absolute;width:190px;height:190px;left:calc(50% - 95px);top:-5px;background-image:url('art-direction/guest-standing-seated.png');background-size:500% 200%;background-repeat:no-repeat}.ticket-meal{position:absolute;top:39px;right:9px;width:153px;height:116px}.ticket-meal .food-sprite{width:116px;height:116px;position:absolute;left:50%;transform:translateX(-50%)}.ticket-price{position:absolute;bottom:18px;left:20px;font:bold 19px Georgia;display:flex;align-items:center;gap:3px;background:#eadaaa;border-radius:9px;padding:1px 7px}.ticket-price .game-ui-icon{width:19px;height:19px}.empty-ticket{display:flex;align-items:center;justify-content:center;opacity:.6;font:17px Georgia}
+#layer .cooking-art>.shared-instructions,#layer .cooking-art>.shared-odds{display:none}#layer .cooking-art>.board{grid-row:2;grid-column:1;padding:36px;gap:6px;margin:0;border:0;border-radius:22px;box-shadow:none;background:transparent url('assets/art/cooking-board.png') center/100% 100% no-repeat;grid-template-columns:repeat(5,86px);width:526px;height:526px;box-sizing:border-box}
+#layer .cooking-art>.board>.cell{width:86px;height:86px;border:1px solid #d9bb85;border-radius:12px;background:linear-gradient(135deg,#fff8e5,#f4dfb8);box-shadow:inset 0 1px 3px #fff,0 1px 2px #8a693b22}.cooking-art .cell.selected{outline:3px solid #78944f;outline-offset:-2px}
+#layer .cooking-art .shelf-wrap{grid-row:2;grid-column:2;align-self:start;margin:0;display:block;width:100%}#layer .cooking-art .shelf-wrap>div:first-child{display:none}#layer .cooking-art .shared-shelf{box-sizing:border-box;width:100%;padding:18px 13px 25px;gap:5px;border-radius:18px;background:url('assets/art/freezer-drawer.png') center/130% 100% no-repeat;grid-template-columns:repeat(3,minmax(0,1fr));box-shadow:0 4px 5px #6554381a}
+#layer .cooking-art .shared-shelf>.cell{width:100%;height:auto;aspect-ratio:1;background:linear-gradient(135deg,#e5f4f7,#b1ccd6);border:2px solid #dce7df;border-radius:12px;box-shadow:inset 0 2px 4px #657e8738}
+#layer .cooking-art .actions{grid-row:2;grid-column:2;align-self:end;display:grid;grid-template-columns:1fr;gap:14px;margin:0;width:100%}#layer .cooking-art .actions>button{height:108px;display:flex;align-items:center;justify-content:center;gap:12px;background:linear-gradient(#fff7de,#f0d19c);color:#566b37;border:2px solid #d5b174;border-radius:20px;box-shadow:inset 0 2px 3px #fff,0 3px 3px #86653a3a;font:bold 23px Georgia;padding:12px}#layer .cooking-art #shared-spawn{background:linear-gradient(#fff8df,#f2d9a7);border-color:#d6a94d;flex-wrap:nowrap}#layer .cooking-art .actions .game-ui-icon,#layer .cooking-art .actions .action-symbol{width:67px;height:67px;flex-shrink:0}#layer .cooking-art .actions button>span:last-child{max-width:150px;line-height:1.1;text-align:left}#layer .cooking-art .actions button:disabled{opacity:.46}#layer .cooking-art>.notice{grid-column:1/-1;grid-row:3;font-size:12px;line-height:1.4;margin:0;min-height:0}#layer .cooking-art>.notice:empty{display:none}
+#panel-navigation{position:fixed;z-index:5;display:flex;justify-content:space-evenly;align-items:center;margin:0;padding:0;border-top:2px solid #d5b882;background:linear-gradient(#fff0cf,#ead4a7);pointer-events:auto;transform:none;max-width:none;border-radius:0;gap:0}
+#panel-navigation button{display:flex;align-items:center;justify-content:center;gap:calc(var(--panel-unit) * .7);height:77%;width:21%;padding:3px 10px;font:bold calc(var(--panel-unit) * 2.1) Georgia;background:#fff0cf;color:#5d472c;border:2px solid #c7b180;border-radius:28px;box-shadow:0 3px 3px #71502a30}#panel-navigation button:last-child{background:linear-gradient(#ffdd69,#eab12e)}#panel-navigation .game-ui-icon{width:calc(var(--panel-unit) * 3.8);height:calc(var(--panel-unit) * 3.8)}
+
+/* Keep the 86px cells inside the painted board's ivory inset. */
+#layer .modal.shared-modal.cooking-art{grid-template-columns:550px minmax(0,1fr)}
+#layer .cooking-art>.board{width:550px;height:550px;padding:48px;grid-template-columns:repeat(5,86px);gap:6px}
+/* Fixed square head crops rather than offsets into uneven full-body atlas columns. */
+.ticket-portrait>span{width:72px;height:72px;left:0;top:0;background-repeat:no-repeat}
+
+/* One shared action-button grid: fixed icon slot, consistent copy column. */
+#layer .cooking-art .actions{gap:14px}
+#layer .cooking-art .actions>button,
+#layer .cooking-art #shared-spawn{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;justify-content:initial;column-gap:16px;height:108px;padding:16px 20px;box-sizing:border-box;text-align:left;font:bold 23px Georgia;line-height:1.13}
+#layer .cooking-art .actions button>span:last-child{max-width:none;min-width:0;text-align:left;line-height:1.13;overflow-wrap:normal;word-break:normal}
+#layer .cooking-art .actions .game-ui-icon,
+#layer .cooking-art .actions .action-symbol{display:block;width:64px;height:64px;margin:0;justify-self:center;align-self:center;object-fit:contain}
+/* Match optical weight: the basket fills its artwork box more densely than line icons. */
+#layer .cooking-art #shared-spawn .game-ui-icon{width:60px;height:60px}
+#layer .cooking-art #shared-delete .action-symbol{width:62px;height:62px}
+#layer .cooking-art #shared-reset .action-symbol{width:60px;height:60px}
+#layer .cooking-art .actions button:hover:not(:disabled){filter:brightness(1.035)}
+#layer .cooking-art .actions button:active:not(:disabled){box-shadow:inset 0 2px 5px #9f793526,0 1px 2px #86653a26}
+#layer .cooking-art .actions button:focus-visible{outline:3px solid #617e45;outline-offset:3px}
+
+/* Keep the painted circular bottom and the head protruding above it intact. */
+.ticket-portrait{left:13px;top:42px;width:82px;height:82px;border-radius:0;overflow:visible;background:none}
+.ticket-portrait>img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;pointer-events:none;user-select:none}
+
+/* Use the freezer's painted compartments once; HTML cells are transparent hit areas. */
+#layer .cooking-art .shared-shelf>.cell{background:transparent;border:0;box-shadow:none}
+#layer .cooking-art .shared-shelf>.cell>.food-sprite{inset:4%;width:92%;height:92%}
+#layer .cooking-art .shared-shelf>.cell.selected{outline:3px solid #78944f;outline-offset:-3px}
+
+/* Give each order ticket its own comfortable top/name/image/price spacing. */
+#layer .cooking-art>.shared-orders{margin-top:12px;gap:12px}
+.order-ticket{height:200px}
+.ticket-name{top:29px;left:14px;right:14px;font-size:22px;line-height:1.2}
+.ticket-portrait{top:65px}
+.ticket-meal{top:59px;height:116px}
+.ticket-price{bottom:23px;left:22px;padding:3px 9px;font-size:19px;line-height:1.15}
+
+.ticket-price{left:34px;bottom:29px}
+
+.ticket-portrait{left:25px}
+
+/* A single right-hand grid shares the board height and distributes all three gaps equally. */
+#layer .cooking-art>.cooking-sidebar{grid-column:2;grid-row:2;height:550px;min-height:0;box-sizing:border-box;padding:10px 0;display:grid;grid-template-rows:auto repeat(3,108px);align-content:space-between;row-gap:0}
+#layer .cooking-art .cooking-sidebar>.shelf-wrap{grid-row:auto;grid-column:auto;align-self:stretch;margin:0;width:100%}
+#layer .cooking-art .cooking-sidebar>.actions{display:contents!important}
+#layer .cooking-art .cooking-sidebar>.actions>button{width:100%;margin:0;height:108px;min-height:108px;align-self:stretch}
+
+/* Recipe hints stay within each ticket header, clear of the name and food. */
+.cooking-art .ticket-recipe-info{top:23px;right:18px;width:32px;height:32px;box-sizing:border-box;padding:4px;z-index:2}
+.cooking-art .ticket-recipe-info svg{width:22px;height:22px}
+.cooking-art .ticket-name{left:52px;right:52px}
